@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="style.css" />
 
     <title>Home</title>
     <meta
@@ -13,7 +13,20 @@
     />
   </head>
 
-  <body></body>
-
-  <script src="/js/script.js"></script>
+  <body class="home-page">
+    <video
+      class="home-video"
+      src="zwischenstand.mp4"
+      loop
+      playsinline
+      aria-hidden="true"
+    ></video>
+    <nav class="knopf" aria-label="Hauptnavigation">
+      <a href="Home.html" aria-current="page">Home</a>
+      <a href="Projects.html">Projects</a>
+      <a href="About.html">About</a>
+    </nav>
+    <button class="home-sound" type="button" hidden>Ton einschalten</button>
+    <script src="home.js" defer></script>
+  </body>
 </html>
