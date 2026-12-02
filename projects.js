@@ -2,11 +2,22 @@ document.querySelectorAll('.project-gallery').forEach((gallery) => {
   const track = gallery.querySelector('.project-track');
   const slides = track.querySelector('.project-slides');
 
+  const copies = [];
   for (let index = 0; index < 2; index += 1) {
     const copy = slides.cloneNode(true);
     copy.setAttribute('aria-hidden', 'true');
     copy.inert = true;
     track.append(copy);
+    copies.push(copy);
+  }
+
+  const description = slides.querySelector('.project-text[data-en]');
+  if (description) {
+    window.addEventListener('languagechange', () => {
+      for (const copy of copies) {
+        copy.querySelector('.project-text').textContent = description.textContent;
+      }
+    });
   }
 
   let cycleWidth = 0;

@@ -2,7 +2,10 @@ const video = document.querySelector('.home-video');
 const soundButton = document.querySelector('.home-sound');
 
 function updateSoundButton() {
-  soundButton.textContent = video.muted ? 'Ton einschalten' : 'Ton ausschalten';
+  const english = document.documentElement.lang === 'en';
+  const enableSound = english ? 'Turn sound on' : 'Ton einschalten';
+  const disableSound = english ? 'Turn sound off' : 'Ton ausschalten';
+  soundButton.textContent = video.muted ? enableSound : disableSound;
 }
 
 async function playVideo() {
@@ -26,6 +29,7 @@ soundButton.addEventListener('click', () => {
   playVideo();
 });
 
+window.addEventListener('languagechange', updateSoundButton);
 window.addEventListener('pagehide', () => video.pause());
 window.addEventListener('pageshow', (event) => {
   if (event.persisted) playVideo();

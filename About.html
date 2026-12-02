@@ -5,21 +5,71 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <link rel="stylesheet" href="style.css" />
+    <script src="language.js" defer></script>
 
-    <title>About</title>
+    <title data-de="Über mich">About</title>
     <meta
       name="description"
-      content="TEXT FÜR UNTERZEILE IN SUCHMASCHINEN HIER EINGEBEN"
+      content="Über Lina Läderach und ihre Ausbildung an der Fachklasse Grafik Luzern."
+      data-en="About Lina Läderach and her graphic design studies in Lucerne."
     />
   </head>
 
-  <body>
-    <nav class="knopf" aria-label="Hauptnavigation">
-      <a href="index.html">Home</a>
-      <a href="Projects.html">Projects</a>
-      <a href="About.html" aria-current="page">About</a>
+  <body class="about-page">
+    <nav class="knopf" aria-label="Hauptnavigation" data-en="Main navigation">
+      <div class="nav-start">
+        <a href="index.html" data-de="Startseite">Home</a>
+        <div class="language-picker" role="group" aria-label="Sprache" data-en="Language">
+          <button type="button" lang="de" aria-label="Deutsch" data-language="de" aria-pressed="true">DE</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" lang="en" aria-label="English" data-language="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+      <a href="Projects.html" data-de="Projekte">Projects</a>
+      <a href="About.html" aria-current="page" data-de="Über mich">About</a>
     </nav>
-  </body>
 
-  <script src="/js/script.js"></script>
+    <main class="about-layout">
+      <div class="about-copy">
+        <p class="about-intro" data-en="I’m Lina, I’m 19 years old, and I’m in my third year at the Fachklasse Grafik in Lucerne. Design and making things have been among my greatest passions since childhood. I enjoy using visual language to make important topics and information more accessible. I like working with clear, simple design decisions, and I also enjoy experimenting and playing with ideas. I’m especially interested in editorial design. I’m open to learning new things and looking for a position where I can balance simple and experimental work and challenge myself.">
+          Ich bin Lina, 19 Jahre alt und im 3. Ausbildungsjahr der Fachklasse Grafik Luzern. Seit klein auf gehörte das Gestalten und Kreieren zu einer meiner grössten Leidenschaften. Ich geniesse es die Visuelle Sprache zu nutzen um Mitmenschen wichtige Themen und Informationen näher zu bringen. Ich arbeite gerne mit klaren und simplen Gestalterischen Entscheidungen, bin aber auch sehr gerne etwas experimentell und spielerisch. Besonders gerne arbeite ich im Bereich von Editorial Designs. Ich bin offen neues zu lernen und suche eine Stelle, die mir den Ausgleich zwischen simpel und experimentell bieten kann und mich auch etwas herausfordert.
+        </p>
+
+        <div class="about-skills">
+          <section>
+            <h2 data-en="Programs:">Programme:</h2>
+            <ul>
+              <li>Adobe Illustrator</li>
+              <li>Adobe InDesign</li>
+              <li>Adobe Photoshop</li>
+              <li>Adobe Lightroom (Classic)</li>
+            </ul>
+          </section>
+          <section>
+            <h2 data-en="Languages:">Sprachen:</h2>
+            <ul>
+              <li data-en="German (mother tongue)">Deutsch (Muttersprache)</li>
+              <li data-en="English (B2 level)">Englisch (Niveau B2)</li>
+              <li data-en="A little French and Italian">Ein bisschen Französisch und Italienisch</li>
+            </ul>
+          </section>
+        </div>
+
+        <section class="about-credits">
+          <h2 data-en="Home clip credits:">Credits zum Startseitenvideo:</h2>
+          <p><span data-en="Music:">Musik:</span> «Breaking Rules»<br />
+            <span data-en="by">von</span> Serat (Ulas Presnetsou)</p>
+          <p><span data-en="Source:">Quelle:</span>
+            <a href="https://freemusicarchive.org/music/serat/flow-sessions/breaking-rules/">https://freemusicarchive.org/<wbr />music/serat/flow-sessions/breaking-rules/</a>
+          </p>
+          <p><span data-en="License:">Lizenz:</span> CC BY 4.0 –
+            <a href="https://creativecommons.org/licenses/by/4.0/">https://<wbr />creativecommons.org/licenses/by/4.0/</a>
+          </p>
+          <p data-en="Music edited and rearranged for this video.">Musik für dieses Video bearbeitet und neu arrangiert.</p>
+        </section>
+      </div>
+
+      <div class="about-portrait" aria-hidden="true"></div>
+    </main>
+  </body>
 </html>

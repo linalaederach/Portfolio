@@ -5,41 +5,48 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <link rel="stylesheet" href="style.css" />
+    <script src="language.js" defer></script>
 
-    <title>Projects</title>
+    <title data-de="Projekte">Projects</title>
     <meta
       name="description"
-      content="Elf Projekte aus drei Schuljahren."
+      content="Elf Projekte aus drei Schuljahren." data-en="Eleven projects from three years of school."
     />
   </head>
   <body class="projects-page">
-    <nav class="knopf" aria-label="Hauptnavigation">
-      <a href="index.html">Home</a>
-      <a href="Projects.html" aria-current="page">Projects</a>
-      <a href="About.html">About</a>
+    <nav class="knopf" aria-label="Hauptnavigation" data-en="Main navigation">
+      <div class="nav-start">
+        <a href="index.html" data-de="Startseite">Home</a>
+        <div class="language-picker" role="group" aria-label="Sprache" data-en="Language">
+          <button type="button" lang="de" aria-label="Deutsch" data-language="de" aria-pressed="true">DE</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" lang="en" aria-label="English" data-language="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+      <a href="Projects.html" aria-current="page" data-de="Projekte">Projects</a>
+      <a href="About.html" data-de="Über mich">About</a>
     </nav>
-    <main class="project-list" aria-label="Projekte">
+    <main class="project-list" aria-label="Projekte" data-en="Projects">
+      <!-- Projektbeschreibungen: Deutsch steht im Absatz, Englisch in data-en. -->
       <article class="project" aria-labelledby="project-1">
         <header class="project-heading">
-          <h2 id="project-1">Projekt 1</h2>
+          <h2 id="project-1">Take Up Space</h2>
 
         </header>
         <div class="project-gallery" role="region" aria-labelledby="project-1" tabindex="0">
           <div class="project-track">
             <div class="project-slides">
-              <img class="project-image" src="Repro_Lina_Takeupspace-1.webp" alt="Weisses T-Shirt mit drei schwarzen Figuren auf Beton" width="4079" height="2719" draggable="false" />
-              <img class="project-image" src="Repro_Lina_Takeupspace-2.webp" alt="Weisses Tanktop mit Figurendruck und der Publikation Take Up Space" width="6000" height="4000" draggable="false" />
-              <img class="project-image" src="Repro_Lina_Takeupspace-3.webp" alt="Nahaufnahme der drei schwarzen Figuren auf weissem Stoff" width="6000" height="4000" draggable="false" />
-              <img class="project-image" src="Repro_Lina_Takeupspace-6.webp" alt="Aufgeschlagene Publikation mit einer schwarzen Figur, die einen BH hält" width="4925" height="3284" draggable="false" />
-              <img class="project-image" src="Repro_Lina_Takeupspace-7.webp" alt="Aufgeschlagene Seite mit dem Schriftzug For everyone (who’s a feminist)" width="4000" height="2666" draggable="false" />
-              <img class="project-image" src="Repro_Lina_Takeupspace-8.webp" alt="Detail einer Buchseite mit sexistischen Sprüchen und Drohungen" width="4278" height="2852" draggable="false" />
-              <img class="project-image" src="Repro_Lina_Takeupspace-5.webp" alt="Geschlossene Publikation Take Up Space mit schwarzer Fadenbindung" width="6000" height="4000" draggable="false" />
-              <p class="project-text" lang="la">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
-                Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                Curabitur pretium tincidunt, vitae blandit justo. Donec vitae sapien ut libero.
+              <img class="project-image" src="Repro_Lina_Takeupspace-1.webp" alt="Weisses T-Shirt mit drei schwarzen Figuren auf Beton" data-en="White T-shirt with three black figures on concrete" width="4079" height="2719" draggable="false" />
+              <img class="project-image" src="Repro_Lina_Takeupspace-2.webp" alt="Weisses Tanktop mit Figurendruck und der Publikation Take Up Space" data-en="White tank top with a figure print and the Take Up Space publication" width="6000" height="4000" draggable="false" />
+              <img class="project-image" src="Repro_Lina_Takeupspace-3.webp" alt="Nahaufnahme der drei schwarzen Figuren auf weissem Stoff" data-en="Close-up of three black figures on white fabric" width="6000" height="4000" draggable="false" />
+              <img class="project-image" src="Repro_Lina_Takeupspace-6.webp" alt="Aufgeschlagene Publikation mit einer schwarzen Figur, die einen BH hält" data-en="Open publication showing a black figure holding a bra" width="4925" height="3284" draggable="false" />
+              <img class="project-image" src="Repro_Lina_Takeupspace-7.webp" alt="Aufgeschlagene Seite mit dem Schriftzug For everyone (who’s a feminist)" data-en="Open page reading For everyone (who’s a feminist)" width="4000" height="2666" draggable="false" />
+              <img class="project-image" src="Repro_Lina_Takeupspace-8.webp" alt="Detail einer Buchseite mit sexistischen Sprüchen und Drohungen" data-en="Detail of a page with sexist remarks and threats" width="4278" height="2852" draggable="false" />
+              <img class="project-image" src="Repro_Lina_Takeupspace-5.webp" alt="Geschlossene Publikation Take Up Space mit schwarzer Fadenbindung" data-en="Closed Take Up Space publication with black thread binding" width="6000" height="4000" draggable="false" />
+              <p class="project-text" data-en="This project explores everyday experiences of sexual harassment, gender inequality and the social pressure on women to make themselves small and go unnoticed. Through a series of deliberately provocative pictograms and a T-shirt design, I challenge traditional gender roles and encourage women to reclaim the space, freedom and safety they deserve. The pictograms express women’s anger, resistance and self-determination while criticising the behaviour and silence of men who enable harassment by looking away.">
+                Dieses Projekt beschäftigt sich mit den alltäglichen Erfahrungen von sexueller Belästigung, Geschlechterungleichheit und dem gesellschaftlichen Druck auf Frauen, sich klein zu machen und unauffällig zu verhalten.
+                Durch eine Reihe bewusst provokativer Piktogramme und einem T-Shirt-Design hinterfrage ich traditionelle Geschlechterrollen und ermutige Frauen dazu, sich den Raum, die Freiheit und die Sicherheit zurückzunehmen, die ihnen zustehen.
+                Die Designs der Piktogramme bringt weibliche Wut, Widerstand und Selbstbestimmung zum Ausdruck und kritisiert gleichzeitig das Verhalten und Schweigen jener Männer, die Belästigung durch ihr Wegsehen ermöglichen.
               </p>
             </div>
           </div>
@@ -48,16 +55,16 @@
 
       <article class="project" aria-labelledby="project-2">
         <header class="project-heading">
-          <h2 id="project-2">Projekt 2</h2>
+          <h2 id="project-2">Emotions</h2>
 
         </header>
         <div class="project-gallery" role="region" aria-labelledby="project-2" tabindex="0">
           <div class="project-track">
             <div class="project-slides">
-              <img class="project-image" src="Repro_Lina_Emotions-1.webp" alt="Detail einer ringgebundenen Publikation mit grau-weisser Collage auf Beton" width="4000" height="2666" draggable="false" />
+              <img class="project-image" src="Repro_Lina_Emotions-1.webp" alt="Detail einer ringgebundenen Publikation mit grau-weisser Collage auf Beton" data-en="Detail of a ring-bound publication with a grey and white collage on concrete" width="4000" height="2666" draggable="false" />
               <div class="project-image" aria-hidden="true"></div>
               <div class="project-image" aria-hidden="true"></div>
-              <p class="project-text" lang="la">
+              <p class="project-text" data-en="">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
                 Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
                 Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
@@ -71,7 +78,7 @@
 
       <article class="project" aria-labelledby="project-3">
         <header class="project-heading">
-          <h2 id="project-3">Projekt 3</h2>
+          <h2 id="project-3" data-en="Project 3">Projekt 3</h2>
 
         </header>
         <div class="project-gallery" role="region" aria-labelledby="project-3" tabindex="0">
@@ -80,7 +87,7 @@
               <div class="project-image" aria-hidden="true"></div>
               <div class="project-image" aria-hidden="true"></div>
               <div class="project-image" aria-hidden="true"></div>
-              <p class="project-text" lang="la">
+              <p class="project-text" data-en="">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
                 Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
                 Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
@@ -94,7 +101,7 @@
 
       <article class="project" aria-labelledby="project-4">
         <header class="project-heading">
-          <h2 id="project-4">Projekt 4</h2>
+          <h2 id="project-4" data-en="Project 4">Projekt 4</h2>
 
         </header>
         <div class="project-gallery" role="region" aria-labelledby="project-4" tabindex="0">
@@ -103,7 +110,7 @@
               <div class="project-image" aria-hidden="true"></div>
               <div class="project-image" aria-hidden="true"></div>
               <div class="project-image" aria-hidden="true"></div>
-              <p class="project-text" lang="la">
+              <p class="project-text" data-en="">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
                 Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
                 Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
@@ -117,15 +124,17 @@
 
       <article class="project" aria-labelledby="project-5">
         <header class="project-heading">
-          <h2 id="project-5">Projekt 5</h2>
+          <h2 id="project-5" data-en="Project 5">Projekt 5</h2>
         </header>
         <div class="project-gallery" role="region" aria-labelledby="project-5" tabindex="0">
           <div class="project-track">
             <div class="project-slides">
-              <div class="project-image" aria-hidden="true"></div>
-              <div class="project-image" aria-hidden="true"></div>
-              <div class="project-image" aria-hidden="true"></div>
-              <p class="project-text" lang="la">
+              <img class="project-image" src="Repro_Lina_Bildserie-1.webp" alt="Acht Schwarzweissfotos auf Beton" data-en="Eight black-and-white photographs on concrete" width="4000" height="2666" draggable="false" />
+              <img class="project-image" src="Repro_Lina_Bildserie-12.webp" alt="Schwarzweissfoto einer Person mit Laptop am Flussufer" data-en="Black-and-white photograph of a person with a laptop by the river" width="6000" height="4000" draggable="false" />
+              <img class="project-image" src="Repro_Lina_Bildserie-10.webp" alt="Fotostapel mit einer Aufnahme von Steinen unter Wasser" data-en="Stack of photographs topped by an image of stones underwater" width="6000" height="4000" draggable="false" />
+              <img class="project-image" src="Repro_Lina_Bildserie-7.webp" alt="Fotostapel mit einer Aufnahme eines Laptops auf Kieselsteinen" data-en="Stack of photographs topped by an image of a laptop on pebbles" width="6000" height="4000" draggable="false" />
+              <img class="project-image" src="Repro_Lina_Bildserie-5.webp" alt="Drei Fotocollagen mit Smartphones auf Beton" data-en="Three smartphone photo collages on concrete" width="6000" height="4000" draggable="false" />
+              <p class="project-text" data-en="">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
                 Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
                 Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
@@ -139,16 +148,16 @@
 
       <article class="project" aria-labelledby="project-6">
         <header class="project-heading">
-          <h2 id="project-6">Projekt 6</h2>
+          <h2 id="project-6" data-en="Project 6">Projekt 6</h2>
         </header>
         <div class="project-gallery" role="region" aria-labelledby="project-6" tabindex="0">
           <div class="project-track">
             <div class="project-slides">
-              <img class="project-image" src="bild_1.webp" alt="Erste Ansicht des Projekts" width="4320" height="2880" draggable="false" />
-              <img class="project-image" src="Repro_Lina_Blickwechsel-2.webp" alt="Zweite Ansicht des Projekts" width="4219" height="2813" draggable="false" />
-              <img class="project-image" src="Repro_Lina_Blickwechsel-3.webp" alt="Dritte Ansicht des Projekts" width="5425" height="3617" draggable="false" />
+              <img class="project-image" src="bild_1.webp" alt="Erste Ansicht des Projekts" data-en="First view of the project" width="4320" height="2880" draggable="false" />
+              <img class="project-image" src="Repro_Lina_Blickwechsel-2.webp" alt="Zweite Ansicht des Projekts" data-en="Second view of the project" width="4219" height="2813" draggable="false" />
+              <img class="project-image" src="Repro_Lina_Blickwechsel-3.webp" alt="Dritte Ansicht des Projekts" data-en="Third view of the project" width="5425" height="3617" draggable="false" />
               <video class="project-video" src="blickwechsel-2026.mp4" width="1080" height="1920" aria-label="Blickwechsel 2026" autoplay muted loop playsinline></video>
-              <p class="project-text" lang="la">
+              <p class="project-text" data-en="">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
                 Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
                 Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
@@ -162,7 +171,7 @@
 
       <article class="project" aria-labelledby="project-7">
         <header class="project-heading">
-          <h2 id="project-7">Projekt 7</h2>
+          <h2 id="project-7" data-en="Project 7">Projekt 7</h2>
         </header>
         <div class="project-gallery" role="region" aria-labelledby="project-7" tabindex="0">
           <div class="project-track">
@@ -170,7 +179,7 @@
               <div class="project-image" aria-hidden="true"></div>
               <div class="project-image" aria-hidden="true"></div>
               <div class="project-image" aria-hidden="true"></div>
-              <p class="project-text" lang="la">
+              <p class="project-text" data-en="">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
                 Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
                 Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
@@ -184,7 +193,7 @@
 
       <article class="project" aria-labelledby="project-8">
         <header class="project-heading">
-          <h2 id="project-8">Projekt 8</h2>
+          <h2 id="project-8" data-en="Project 8">Projekt 8</h2>
         </header>
         <div class="project-gallery" role="region" aria-labelledby="project-8" tabindex="0">
           <div class="project-track">
@@ -192,7 +201,7 @@
               <div class="project-image" aria-hidden="true"></div>
               <div class="project-image" aria-hidden="true"></div>
               <div class="project-image" aria-hidden="true"></div>
-              <p class="project-text" lang="la">
+              <p class="project-text" data-en="">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
                 Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
                 Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
@@ -206,7 +215,7 @@
 
       <article class="project" aria-labelledby="project-9">
         <header class="project-heading">
-          <h2 id="project-9">Projekt 9</h2>
+          <h2 id="project-9" data-en="Project 9">Projekt 9</h2>
         </header>
         <div class="project-gallery" role="region" aria-labelledby="project-9" tabindex="0">
           <div class="project-track">
@@ -214,7 +223,7 @@
               <div class="project-image" aria-hidden="true"></div>
               <div class="project-image" aria-hidden="true"></div>
               <div class="project-image" aria-hidden="true"></div>
-              <p class="project-text" lang="la">
+              <p class="project-text" data-en="">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
                 Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
                 Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
@@ -228,7 +237,7 @@
 
       <article class="project" aria-labelledby="project-10">
         <header class="project-heading">
-          <h2 id="project-10">Projekt 10</h2>
+          <h2 id="project-10" data-en="Project 10">Projekt 10</h2>
         </header>
         <div class="project-gallery" role="region" aria-labelledby="project-10" tabindex="0">
           <div class="project-track">
@@ -236,7 +245,7 @@
               <div class="project-image" aria-hidden="true"></div>
               <div class="project-image" aria-hidden="true"></div>
               <div class="project-image" aria-hidden="true"></div>
-              <p class="project-text" lang="la">
+              <p class="project-text" data-en="">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
                 Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
                 Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
@@ -250,7 +259,7 @@
 
       <article class="project" aria-labelledby="project-11">
         <header class="project-heading">
-          <h2 id="project-11">Projekt 11</h2>
+          <h2 id="project-11" data-en="Project 11">Projekt 11</h2>
         </header>
         <div class="project-gallery" role="region" aria-labelledby="project-11" tabindex="0">
           <div class="project-track">
@@ -258,7 +267,7 @@
               <div class="project-image" aria-hidden="true"></div>
               <div class="project-image" aria-hidden="true"></div>
               <div class="project-image" aria-hidden="true"></div>
-              <p class="project-text" lang="la">
+              <p class="project-text" data-en="">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
                 Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
                 Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
