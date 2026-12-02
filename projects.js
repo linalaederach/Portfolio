@@ -80,4 +80,7 @@ document.querySelectorAll('.project-gallery').forEach((gallery) => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
 
     event.preventDefault();
-   
+    const direction = event.key === 'ArrowRight' ? 1 : -1;
+    moveBy(direction * gallery.clientWidth * 0.8);
+  });
+});

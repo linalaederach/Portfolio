@@ -202,4 +202,7 @@ body {
     --project-image-width: 90vw;
   }
 
-  .project
+  .project-text {
+    width: 88vw;
+  }
+}
