@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="style.css" />
     <script src="language.js" defer></script>
 
-    <title data-de="Startseite">Home</title>
+    <title data-de="Startseite" data-it="Home">Home</title>
     <meta
       name="description"
       content="TEXT FÜR UNTERZEILE IN SUCHMASCHINEN HIER EINGEBEN"
@@ -22,40 +22,38 @@
       playsinline
       aria-hidden="true"
     ></video>
-    <nav class="knopf" aria-label="Hauptnavigation" data-en="Main navigation">
-      <div class="nav-start">
-        <a href="index.html" aria-current="page" data-de="Startseite">Home</a>
-        <div
-          class="language-picker"
-          role="group"
-          aria-label="Sprache"
-          data-en="Language"
-        >
-          <button
-            type="button"
-            lang="de"
-            aria-label="Deutsch"
-            data-language="de"
-            aria-pressed="true"
-          >
-            DE
-          </button>
-          <span aria-hidden="true">/</span>
-          <button
-            type="button"
-            lang="en"
-            aria-label="English"
-            data-language="en"
-            aria-pressed="false"
-          >
-            EN
-          </button>
-        </div>
-      </div>
-      <a href="Projects.html" data-de="Projekte">Projects</a>
-      <a href="About.html" data-de="Über mich">About</a>
+    <nav class="knopf" aria-label="Hauptnavigation" data-en="Main navigation" data-it="Navigazione principale">
+      <a href="index.html" aria-current="page" data-de="Startseite" data-it="Home">Home</a>
+      <a href="Projects.html" data-de="Projekte" data-it="Progetti">Projects</a>
+      <a href="About.html" data-de="Über mich" data-it="Chi sono">About</a>
     </nav>
     <button class="home-sound" type="button" hidden>Ton einschalten</button>
     <script src="home.js" defer></script>
+    <div
+      class="language-picker"
+      role="group"
+      aria-label="Sprache"
+      data-en="Language" data-it="Lingua"
+    >
+      <button
+        type="button"
+        lang="de"
+        aria-label="Deutsch"
+        data-language="de"
+        aria-pressed="true"
+      >
+        DE
+      </button>
+      <button
+        type="button"
+        lang="en"
+        aria-label="English"
+        data-language="en"
+        aria-pressed="false"
+      >
+        EN
+      </button>
+      <button type="button" lang="it" aria-label="Italiano" data-language="it" aria-pressed="false">IT</button>
+    </div>
   </body>
 </html>

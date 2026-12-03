@@ -7,69 +7,73 @@
     <link rel="stylesheet" href="style.css" />
     <script src="language.js" defer></script>
 
-    <title data-de="Über mich">About</title>
+    <title data-de="Über mich" data-it="Chi sono">About</title>
     <meta
       name="description"
       content="Über Lina Läderach und ihre Ausbildung an der Fachklasse Grafik Luzern."
-      data-en="About Lina Läderach and her graphic design studies in Lucerne."
+      data-en="About Lina Läderach and her graphic design studies in Lucerne." data-it="Lina Läderach e i suoi studi di grafica a Lucerna."
     />
   </head>
 
   <body class="about-page">
-    <nav class="knopf" aria-label="Hauptnavigation" data-en="Main navigation">
-      <div class="nav-start">
-        <a href="index.html" data-de="Startseite">Home</a>
-        <div class="language-picker" role="group" aria-label="Sprache" data-en="Language">
-          <button type="button" lang="de" aria-label="Deutsch" data-language="de" aria-pressed="true">DE</button>
-          <span aria-hidden="true">/</span>
-          <button type="button" lang="en" aria-label="English" data-language="en" aria-pressed="false">EN</button>
-        </div>
-      </div>
-      <a href="Projects.html" data-de="Projekte">Projects</a>
-      <a href="About.html" aria-current="page" data-de="Über mich">About</a>
+    <nav class="knopf" aria-label="Hauptnavigation" data-en="Main navigation" data-it="Navigazione principale">
+      <a href="index.html" data-de="Startseite" data-it="Home">Home</a>
+      <a href="Projects.html" data-de="Projekte" data-it="Progetti">Projects</a>
+      <a href="About.html" aria-current="page" data-de="Über mich" data-it="Chi sono">About</a>
     </nav>
 
-    <main class="about-layout">
-      <div class="about-copy">
-        <p class="about-intro" data-en="I’m Lina, I’m 19 years old, and I’m in my third year at the Fachklasse Grafik in Lucerne. Design and making things have been among my greatest passions since childhood. I enjoy using visual language to make important topics and information more accessible. I like working with clear, simple design decisions, and I also enjoy experimenting and playing with ideas. I’m especially interested in editorial design. I’m open to learning new things and looking for a position where I can balance simple and experimental work and challenge myself.">
-          Ich bin Lina, 19 Jahre alt und im 3. Ausbildungsjahr der Fachklasse Grafik Luzern. Seit klein auf gehörte das Gestalten und Kreieren zu einer meiner grössten Leidenschaften. Ich geniesse es die Visuelle Sprache zu nutzen um Mitmenschen wichtige Themen und Informationen näher zu bringen. Ich arbeite gerne mit klaren und simplen Gestalterischen Entscheidungen, bin aber auch sehr gerne etwas experimentell und spielerisch. Besonders gerne arbeite ich im Bereich von Editorial Designs. Ich bin offen neues zu lernen und suche eine Stelle, die mir den Ausgleich zwischen simpel und experimentell bieten kann und mich auch etwas herausfordert.
-        </p>
+    <main class="project-list" aria-label="Über mich" data-en="About" data-it="Chi sono">
+      <div class="project-gallery" role="region" aria-label="Porträt und Vorstellung" data-en="Portrait and introduction" data-it="Ritratto e presentazione" tabindex="0">
+        <div class="project-track">
+          <div class="project-slides">
+            <img class="project-image" src="Portrait-2.webp" width="3555" height="2370" alt="Porträt von Lina Läderach" data-en="Portrait of Lina Läderach" data-it="Ritratto di Lina Läderach" draggable="false" />
+            <div class="about-copy project-text">
+              <p class="about-intro" data-en="I’m Lina, I’m 19 years old, and I’m in my third year at the Fachklasse Grafik in Lucerne. Design and making things have been among my greatest passions since childhood. I enjoy using visual language to make important topics and information more accessible. I like working with clear, simple design decisions, and I also enjoy experimenting and playing with ideas. I’m especially interested in editorial design. I’m open to learning new things and looking for a position where I can balance simple and experimental work and challenge myself." data-it="Sono Lina, ho 19 anni e frequento il terzo anno della Fachklasse Grafik di Lucerna. Fin da piccola, progettare e creare sono tra le mie più grandi passioni. Mi piace usare il linguaggio visivo per rendere più accessibili temi e informazioni importanti. Amo fare scelte grafiche chiare e semplici e mi piace anche sperimentare e giocare con le idee. Mi interessa soprattutto il design editoriale. Sono aperta a imparare cose nuove e cerco un posto di lavoro che mi permetta di conciliare semplicità e sperimentazione e di mettermi alla prova.">
+                Ich bin Lina, 19 Jahre alt und im 3. Ausbildungsjahr der Fachklasse Grafik Luzern. Seit klein auf gehörte das Gestalten und Kreieren zu einer meiner grössten Leidenschaften. Ich geniesse es die Visuelle Sprache zu nutzen um Mitmenschen wichtige Themen und Informationen näher zu bringen. Ich arbeite gerne mit klaren und simplen Gestalterischen Entscheidungen, bin aber auch sehr gerne etwas experimentell und spielerisch. Besonders gerne arbeite ich im Bereich von Editorial Designs. Ich bin offen neues zu lernen und suche eine Stelle, die mir den Ausgleich zwischen simpel und experimentell bieten kann und mich auch etwas herausfordert.
+              </p>
 
-        <div class="about-skills">
-          <section>
-            <h2 data-en="Programs:">Programme:</h2>
-            <ul>
-              <li>Adobe Illustrator</li>
-              <li>Adobe InDesign</li>
-              <li>Adobe Photoshop</li>
-              <li>Adobe Lightroom (Classic)</li>
-            </ul>
-          </section>
-          <section>
-            <h2 data-en="Languages:">Sprachen:</h2>
-            <ul>
-              <li data-en="German (mother tongue)">Deutsch (Muttersprache)</li>
-              <li data-en="English (B2 level)">Englisch (Niveau B2)</li>
-              <li data-en="A little French and Italian">Ein bisschen Französisch und Italienisch</li>
-            </ul>
-          </section>
+              <div class="about-skills">
+                <section>
+                  <h2 data-en="Programs:" data-it="Programmi:">Programme:</h2>
+                  <ul>
+                    <li>Adobe Illustrator</li>
+                    <li>Adobe InDesign</li>
+                    <li>Adobe Photoshop</li>
+                    <li>Adobe Lightroom (Classic)</li>
+                  </ul>
+                </section>
+                <section>
+                  <h2 data-en="Languages:" data-it="Lingue:">Sprachen:</h2>
+                  <ul>
+                    <li data-en="German (mother tongue)" data-it="Tedesco (madrelingua)">Deutsch (Muttersprache)</li>
+                    <li data-en="English (B2 level)" data-it="Inglese (livello B2)">Englisch (Niveau B2)</li>
+                    <li data-en="A little French and Italian" data-it="Un po’ di francese e italiano">Ein bisschen Französisch und Italienisch</li>
+                  </ul>
+                </section>
+              </div>
+
+              <section class="about-credits">
+                <h2 data-en="Home clip credits:" data-it="Crediti del video della home:">Credits zum Startseitenvideo:</h2>
+                <p><span data-en="Music:" data-it="Musica:">Musik:</span> «Breaking Rules»<br />
+                  <span data-en="by" data-it="di">von</span> Serat (Ulas Presnetsou)</p>
+                <p><span data-en="Source:" data-it="Fonte:">Quelle:</span>
+                  <a href="https://freemusicarchive.org/music/serat/flow-sessions/breaking-rules/">Free Music Archive</a>
+                </p>
+                <p><span data-en="License:" data-it="Licenza:">Lizenz:</span>
+                  <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+                </p>
+                <p data-en="Music edited and rearranged for this video." data-it="Musica montata e riarrangiata per questo video.">Musik für dieses Video bearbeitet und neu arrangiert.</p>
+              </section>
+            </div>
+          </div>
         </div>
-
-        <section class="about-credits">
-          <h2 data-en="Home clip credits:">Credits zum Startseitenvideo:</h2>
-          <p><span data-en="Music:">Musik:</span> «Breaking Rules»<br />
-            <span data-en="by">von</span> Serat (Ulas Presnetsou)</p>
-          <p><span data-en="Source:">Quelle:</span>
-            <a href="https://freemusicarchive.org/music/serat/flow-sessions/breaking-rules/">https://freemusicarchive.org/<wbr />music/serat/flow-sessions/breaking-rules/</a>
-          </p>
-          <p><span data-en="License:">Lizenz:</span> CC BY 4.0 –
-            <a href="https://creativecommons.org/licenses/by/4.0/">https://<wbr />creativecommons.org/licenses/by/4.0/</a>
-          </p>
-          <p data-en="Music edited and rearranged for this video.">Musik für dieses Video bearbeitet und neu arrangiert.</p>
-        </section>
       </div>
-
-      <div class="about-portrait" aria-hidden="true"></div>
     </main>
+    <script src="projects.js" defer></script>
+    <div class="language-picker" role="group" aria-label="Sprache" data-en="Language" data-it="Lingua">
+      <button type="button" lang="de" aria-label="Deutsch" data-language="de" aria-pressed="true">DE</button>
+      <button type="button" lang="en" aria-label="English" data-language="en" aria-pressed="false">EN</button>
+      <button type="button" lang="it" aria-label="Italiano" data-language="it" aria-pressed="false">IT</button>
+    </div>
   </body>
 </html>

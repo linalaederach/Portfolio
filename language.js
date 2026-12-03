@@ -1,6 +1,6 @@
 (() => {
   const choices = document.querySelectorAll('[data-language]');
-  const translations = [...document.querySelectorAll('[data-en], [data-de]')].map((element) => {
+  const translations = [...document.querySelectorAll('[data-en], [data-de], [data-it]')].map((element) => {
     const attribute = ['aria-label', 'alt', 'content'].find((name) => element.hasAttribute(name));
     const original = attribute ? element.getAttribute(attribute) : element.textContent;
     return {
@@ -8,6 +8,7 @@
       attribute,
       de: element.dataset.de ?? original,
       en: element.dataset.en || original,
+      it: element.dataset.it || original,
     };
   });
 
@@ -33,7 +34,7 @@
     } catch {
       // The current language remains available without browser storage.
     }
-    applyLanguage(language === 'en' ? 'en' : 'de');
+    applyLanguage(['de', 'en', 'it'].includes(language) ? language : 'de');
   }
 
   restoreLanguage();

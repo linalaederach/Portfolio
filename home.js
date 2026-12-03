@@ -1,11 +1,15 @@
 const video = document.querySelector('.home-video');
 const soundButton = document.querySelector('.home-sound');
 
+const soundLabels = {
+  de: { enable: 'Ton einschalten', disable: 'Ton ausschalten' },
+  en: { enable: 'Turn sound on', disable: 'Turn sound off' },
+  it: { enable: 'Attiva l’audio', disable: 'Disattiva l’audio' },
+};
+
 function updateSoundButton() {
-  const english = document.documentElement.lang === 'en';
-  const enableSound = english ? 'Turn sound on' : 'Ton einschalten';
-  const disableSound = english ? 'Turn sound off' : 'Ton ausschalten';
-  soundButton.textContent = video.muted ? enableSound : disableSound;
+  const labels = soundLabels[document.documentElement.lang] ?? soundLabels.de;
+  soundButton.textContent = video.muted ? labels.enable : labels.disable;
 }
 
 async function playVideo() {
