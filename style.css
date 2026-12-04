@@ -136,6 +136,7 @@ body {
 }
 
 .project-gallery {
+  --gallery-gap: 10px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -163,8 +164,8 @@ body {
 
 .project-slides {
   --project-image-width: 78vw;
-  gap: 10px;
-  padding-inline-end: 10px;
+  gap: var(--gallery-gap);
+  padding-inline-end: var(--gallery-gap);
 }
 
 .project-image {
@@ -190,23 +191,32 @@ body {
 .project-text {
   align-self: start;
   box-sizing: border-box;
-  width: min(76vw, 72rem);
+  width: clamp(19rem, 27vw, 40rem);
   margin: 0;
-  padding: 10px clamp(12px, 4vw, 64px) 10px 0;
+  padding: 0;
   font-size: 1rem;
   line-height: 1.45;
+}
+
+.projects-page :is(p.project-text, .project-text-with-details > p:not(.project-details)) {
+  text-align: justify;
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 
 .project-text-with-details {
   align-self: stretch;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 1em;
+  gap: var(--gallery-gap);
 }
 
 .project-text-with-details > p {
   margin: 0;
+}
+
+.project-text-with-details > .project-details {
+  margin-block-start: auto;
 }
 
 .project-details a {
@@ -222,7 +232,21 @@ body {
   }
 
   .project-text {
-    width: 88vw;
+    width: min(88vw, 26rem);
+  }
+
+  .projects-page .project-text-with-details {
+    align-self: start;
+  }
+
+  .projects-page .project-image {
+    width: auto;
+    height: var(--project-text-height, calc(var(--project-image-width) * 2 / 3));
+    aspect-ratio: auto 3 / 2;
+  }
+
+  .projects-page :is(p.project-text, .project-text-with-details > p:not(.project-details)) {
+    text-align: start;
   }
 }
 
@@ -273,13 +297,27 @@ body {
   height: 100%;
 }
 
+.about-page .project-gallery {
+  container-type: size;
+}
+
 .about-page .project-image {
+  width: min(var(--project-image-width), 150cqh);
   max-height: 100%;
   object-position: left top;
   background: transparent;
 }
 
+@media (max-width: 600px) {
+  .about-portrait .project-image {
+    width: min(var(--project-image-width), calc(100cqh * 2 / 3));
+    aspect-ratio: 2 / 3;
+  }
+}
+
 .about-copy {
+  display: grid;
+  gap: var(--gallery-gap);
   max-height: 100%;
   overflow-y: auto;
   overscroll-behavior-y: contain;
@@ -300,4 +338,15 @@ body {
 
 .about-skills {
   display: grid;
-  gap: 1.25em;
+  gap: var(--gallery-gap);
+}
+
+.about-credits {
+  max-width: 25em;
+  overflow-wrap: anywhere;
+}
+
+.about-copy a {
+  color: inherit;
+  text-decoration: underline;
+}

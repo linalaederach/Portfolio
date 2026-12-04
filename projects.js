@@ -1,6 +1,21 @@
-document.querySelectorAll('.project-gallery').forEach((gallery) => {
+const projectImageOffsets = [0.04, 0.36, 0.12, 0.54, 0.22, 0.65, 0.07, 0.46, 0.29, 0.58, 0.02, 0.37];
+
+document.querySelectorAll('.project-gallery').forEach((gallery, index) => {
   const track = gallery.querySelector('.project-track');
   const slides = track.querySelector('.project-slides');
+  const firstImage = gallery.closest('.projects-page')
+    ? slides.querySelector('img.project-image') ?? slides.querySelector('.project-image')
+    : null;
+  const projectText = firstImage ? slides.querySelector('.project-text') : null;
+
+  if (projectText) {
+    const updateImageHeight = () => {
+      track.style.setProperty('--project-text-height', `${projectText.getBoundingClientRect().height}px`);
+    };
+
+    updateImageHeight();
+    new ResizeObserver(updateImageHeight).observe(projectText);
+  }
 
   const copies = [];
   for (let index = 0; index < 2; index += 1) {
@@ -39,17 +54,41 @@ document.querySelectorAll('.project-gallery').forEach((gallery) => {
 
   gallery.classList.add('is-looping');
 
+  function setInitialPosition() {
+    gallery.scrollLeft = cycleWidth;
+    if (!firstImage || !cycleWidth) return;
+
+    const image = firstImage.getBoundingClientRect();
+    const imageStart = image.left - slides.getBoundingClientRect().left;
+    const imageOffset = projectImageOffsets[index % projectImageOffsets.length];
+    const textStart = projectText?.getBoundingClientRect().left ?? Infinity;
+    const availableOffset = Math.max(0, textStart - image.left - gallery.clientWidth - 1);
+    moveBy(imageStart + Math.min(image.width * imageOffset, availableOffset));
+  }
+
   function measureCycle() {
     const width = slides.getBoundingClientRect().width;
     if (!width || width === cycleWidth) return;
 
-    const progress = cycleWidth ? (gallery.scrollLeft % cycleWidth) / cycleWidth : 0;
+    const previousWidth = cycleWidth;
     cycleWidth = width;
+    if (!previousWidth) {
+      setInitialPosition();
+      return;
+    }
+
+    const progress = (gallery.scrollLeft % previousWidth) / previousWidth;
     gallery.scrollLeft = cycleWidth * (1 + progress);
   }
 
   measureCycle();
   new ResizeObserver(measureCycle).observe(slides);
+
+  if (firstImage) {
+    window.addEventListener('pageshow', (event) => {
+      if (!event.persisted && cycleWidth) setInitialPosition();
+    });
+  }
 
   gallery.addEventListener('scroll', () => {
     // Recenter in an identical copy before native swipes reach either end.
@@ -94,11 +133,4 @@ document.querySelectorAll('.project-gallery').forEach((gallery) => {
     moveBy(distance * unit);
   }, { passive: false });
 
-  gallery.addEventListener('keydown', (event) => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-
-    event.preventDefault();
-    const direction = event.key === 'ArrowRight' ? 1 : -1;
-    moveBy(direction * gallery.clientWidth * 0.8);
-  });
-});
+  gal
