@@ -174,9 +174,12 @@ body {
   width: var(--project-image-width);
   height: auto;
   aspect-ratio: 3 / 2;
-  background: white;
   object-fit: contain;
   -webkit-user-drag: none;
+}
+
+div.project-image {
+  background: white;
 }
 
 .project-video {
@@ -221,7 +224,7 @@ body {
   margin-block-start: auto;
 }
 
-.project-details a {
+.project-text a {
   color: inherit;
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -233,6 +236,10 @@ body {
     --project-image-width: 90vw;
   }
 
+  .projects-page .project-slides {
+    --project-media-height: var(--project-text-height, calc(var(--project-image-width) * 2 / 3));
+  }
+
   .project-text {
     width: min(88vw, 26rem);
   }
@@ -241,10 +248,10 @@ body {
     align-self: start;
   }
 
-  .projects-page .project-image {
-    width: auto;
-    height: var(--project-text-height, calc(var(--project-image-width) * 2 / 3));
-    aspect-ratio: auto 3 / 2;
+  .projects-page .project-slides > .project-image {
+    width: calc(var(--project-media-height) * 3 / 2);
+    height: var(--project-media-height);
+    object-fit: cover;
   }
 }
 
@@ -277,7 +284,7 @@ body {
 
 @media (max-width: 600px) {
   .zoe-gallery-grid {
-    --grid-height: var(--project-text-height, calc(var(--project-image-width) * 2 / 3));
+    --grid-height: var(--project-media-height);
   }
 }
 
@@ -321,63 +328,4 @@ body {
 .about-page .project-list {
   min-height: 0;
   grid-template-rows: minmax(0, 1fr);
-  padding-block: clamp(20px, 5vh, 64px) 44px;
-}
-
-.about-page :is(.project-track, .project-slides) {
-  height: 100%;
-}
-
-.about-page .project-gallery {
-  container-type: size;
-}
-
-.about-page .project-image {
-  width: min(var(--project-image-width), 150cqh);
-  max-height: 100%;
-  object-position: left top;
-  background: transparent;
-}
-
-@media (max-width: 600px) {
-  .about-portrait .project-image {
-    width: min(var(--project-image-width), calc(100cqh * 2 / 3));
-    aspect-ratio: 2 / 3;
-  }
-}
-
-.about-copy {
-  display: grid;
-  gap: var(--gallery-gap);
-  max-height: 100%;
-  overflow-y: auto;
-  overscroll-behavior-y: contain;
-}
-
-.about-copy :is(p, h2, ul) {
-  margin: 0;
-}
-
-.about-copy h2 {
-  font: inherit;
-}
-
-.about-copy ul {
-  padding: 0;
-  list-style: none;
-}
-
-.about-skills {
-  display: grid;
-  gap: var(--gallery-gap);
-}
-
-.about-credits {
-  max-width: 25em;
-  overflow-wrap: anywhere;
-}
-
-.about-copy a {
-  color: inherit;
-  text-decoration: underline;
-}
+  padding-block: clamp(20px, 5vh, 64px) 4
