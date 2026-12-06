@@ -198,8 +198,10 @@ body {
   line-height: 1.45;
 }
 
-.projects-page :is(p.project-text, .project-text-with-details > p:not(.project-details)) {
+.projects-page :is(p.project-text, .project-text-with-details > p:not(.project-details)),
+.about-intro {
   text-align: justify;
+  -webkit-hyphens: auto;
   hyphens: auto;
   overflow-wrap: anywhere;
 }
@@ -244,9 +246,38 @@ body {
     height: var(--project-text-height, calc(var(--project-image-width) * 2 / 3));
     aspect-ratio: auto 3 / 2;
   }
+}
 
-  .projects-page :is(p.project-text, .project-text-with-details > p:not(.project-details)) {
-    text-align: start;
+.zoe-gallery-grid {
+  --grid-height: calc(var(--project-image-width) * 2 / 3);
+  --tile-height: calc((var(--grid-height) - var(--gallery-gap)) / 2);
+  --tile-width: calc(var(--tile-height) * var(--tile-ratio));
+  display: grid;
+  grid-auto-columns: var(--tile-width);
+  grid-template-rows: repeat(2, var(--tile-height));
+  gap: var(--gallery-gap);
+  align-self: start;
+}
+
+.zoe-gallery-covers {
+  --tile-ratio: 0.75;
+  grid-template-columns: repeat(3, var(--tile-width));
+}
+
+.zoe-gallery-pair {
+  --tile-ratio: 1.5;
+}
+
+.projects-page .zoe-gallery-grid .project-image {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  background: transparent;
+}
+
+@media (max-width: 600px) {
+  .zoe-gallery-grid {
+    --grid-height: var(--project-text-height, calc(var(--project-image-width) * 2 / 3));
   }
 }
 

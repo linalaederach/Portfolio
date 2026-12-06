@@ -60,7 +60,9 @@ document.querySelectorAll('.project-gallery').forEach((gallery, index) => {
 
     const image = firstImage.getBoundingClientRect();
     const imageStart = image.left - slides.getBoundingClientRect().left;
-    const imageOffset = projectImageOffsets[index % projectImageOffsets.length];
+    const imageOffset = gallery.hasAttribute('data-start-at-first-image')
+      ? 0
+      : projectImageOffsets[index % projectImageOffsets.length];
     const textStart = projectText?.getBoundingClientRect().left ?? Infinity;
     const availableOffset = Math.max(0, textStart - image.left - gallery.clientWidth - 1);
     moveBy(imageStart + Math.min(image.width * imageOffset, availableOffset));
@@ -133,4 +135,11 @@ document.querySelectorAll('.project-gallery').forEach((gallery, index) => {
     moveBy(distance * unit);
   }, { passive: false });
 
-  gal
+  gallery.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+
+    event.preventDefault();
+    const direction = event.key === 'ArrowRight' ? 1 : -1;
+    moveBy(direction * gallery.clientWidth * 0.8);
+  });
+});
